@@ -68,7 +68,7 @@
 <body>
   <div class="card">
     <h1>D&D Living World — Day 1 (Night · The mist parts slightly, revealing a star-strewn sky, but the air remains charged with static electricity.)</h1>
-    <div class="meta">Party at: <b>The Old Mill Road</b> · Hours Since Rest: 2.43 · Auto-refreshes every 30s</div>
+    <div class="meta">Party at: <b>The Weeping Mill</b> · Hours Since Rest: 2.43 · Auto-refreshes every 30s</div>
     <nav><a href="index.html" class="">Map & Atlas</a> <a href="party.html" class="">Party</a> <a href="quests.html" class="">Quests, Factions & NPCs</a> <a href="chronicle.html" class="active">Chronicle</a> <a href="lore.html" class="">Lore & Audit</a></nav>
   </div>
   
@@ -81,6 +81,29 @@
         <a href="chronicle.html" class="btn-clear">Clear</a>
       </form>
     </div>
+        <div class="script-card">
+          <div class="script-head">
+            <span class="script-title">Tick 84 — Day 1 (Night) · weeping_mill</span>
+            <span class="script-meta">gemma4-31b-heretic</span>
+          </div>
+          <div class="script-line"><div class="script-speaker pc">Elara Moss</div><div class="script-body stage">*Elara pauses, tilting her head to catch the faint whistle of the wind through the pines.*</div></div><div class="script-line"><div class="script-speaker pc">↳</div><div class="script-body dialogue ">&quot;The static is thinning, and the river&#x27;s source is just ahead... we can get Bram the cure tonight, hm?&quot;</div></div><div class="script-line"><div class="script-speaker pc">DM</div><div class="script-body stage">She tightens the strap of her bow and begins leading the way toward the clearing.</div></div>
+          
+          <div class="script-line"><div class="script-speaker dm">DM</div><div class="script-body stage">Elara leads the trio down the rutted lane, the silver sigil on her neck humming in sympathy with the distant river. Maren the Innkeeper watches from the roadside, her guarded expression softening as she recognizes the path they take toward the Weeping Mill. The static in the air dissipates completely, leaving only the crisp scent of pine and the promise of the cure ahead.</div></div>
+          <div class="script-line"><div class="script-speaker rl">Rules</div><div class="script-body stage">The action is a standard movement and dialogue, requiring no special abilities or resources.</div></div>
+          
+          <details><summary>State Diff</summary><pre>{
+  &quot;hp_before&quot;: 22,
+  &quot;hp_after&quot;: 22,
+  &quot;slots_before&quot;: {},
+  &quot;slots_after&quot;: {},
+  &quot;conditions_before&quot;: [],
+  &quot;conditions_after&quot;: [],
+  &quot;fatigue_after&quot;: {
+    &quot;level&quot;: &quot;none&quot;,
+    &quot;hours_without_sleep&quot;: 2.43
+  }
+}</pre></details>
+        </div>
         <div class="script-card">
           <div class="script-head">
             <span class="script-title">Tick 83 — Day 1 (Night) · old_mill_road</span>
@@ -1441,29 +1464,6 @@
           <div class="script-line"><div class="script-speaker dm">DM</div><div class="script-body stage">Kaelen strides forward, his leather boots crunching over the mismatched tracks that dip and twist through the mud like broken bones. The mist clings to his shoulders as he moves to flank Tamsin, his hand never far from his longsword hilt while his eyes scan the thinning pines for signs of the creature that left such odd impressions. The air grows colder as they leave the mill behind, the silence of the valley pressing in from all sides.</div></div>
           <div class="script-line"><div class="script-speaker rl">Rules</div><div class="script-body stage">The action consists of a standard move (accelerating pace) and a free action (shifting shield), which are legal for a Fighter 1 without special abilities or conditions.</div></div>
           
-          <details><summary>State Diff</summary><pre>{
-  &quot;hp_before&quot;: 12,
-  &quot;hp_after&quot;: 12,
-  &quot;slots_before&quot;: {},
-  &quot;slots_after&quot;: {},
-  &quot;conditions_before&quot;: [],
-  &quot;conditions_after&quot;: [],
-  &quot;fatigue_after&quot;: {
-    &quot;level&quot;: &quot;none&quot;,
-    &quot;hours_without_sleep&quot;: 0.83
-  }
-}</pre></details>
-        </div>
-        <div class="script-card">
-          <div class="script-head">
-            <span class="script-title">Tick 21 — Day 1 (Dusk) · old_mill_road</span>
-            <span class="script-meta">qwen3.8-27b-uncensored</span>
-          </div>
-          <div class="script-line"><div class="script-speaker pc">Tamsin</div><div class="script-body stage">I step onto the rutted lane, my boots finding the hard earth as I scan the mismatched tracks in the mud.</div></div><div class="script-line"><div class="script-speaker pc">↳</div><div class="script-body dialogue ">&quot;He’s letting us go, which means he expects us to find the teeth,&quot;</div></div><div class="script-line"><div class="script-speaker pc">DM</div><div class="script-body stage">I say, keeping my eyes low on the ground.</div></div><div class="script-line"><div class="script-speaker pc">↳</div><div class="script-body dialogue ">&quot;Stay close, and keep your hands where I can see them.&quot;</div></div>
-          
-          <div class="script-line"><div class="script-speaker dm">DM</div><div class="script-body stage">Tamsin’s boots crunch firmly onto the rutted Old Mill Road, her sharp eyes tracking the odd, mismatched grooves in the mud that lead upstream toward the mist-choked archway. The scent of ozone lingers for a moment before being swallowed by the damp, earthy air of the pines. With Kaelen and Elara falling into step behind her, the party commits to the path, leaving the silent, frozen Weeping Mill to their rear.</div></div>
-          <div class="script-line"><div class="script-speaker rl">Rules</div><div class="script-body stage">The action consists of a standard move and a free speak action, which are legal for a Fighter 1 with no active conditions or resource costs.</div></div>
-          <div class="script-notes"><span class="script-pill">ROUND 7 END · PACING: exploration (+10m).</span></div>
           <details><summary>State Diff</summary><pre>{
   &quot;hp_before&quot;: 12,
   &quot;hp_after&quot;: 12,
