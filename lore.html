@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="30">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D&D Living World</title>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+  </script>
+  <style>
+    body { background: #121212; color: #e5e5e5; font-family: system-ui, sans-serif; margin: 0; padding: 20px; }
+    .card { background: #1c1c1c; border: 1px solid #333; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    h2 { margin: 12px 0 8px; font-size: 1.15rem; color: #93c5fd; }
+    h3 { margin: 0 0 6px; }
+    .meta { color: #a3a3a3; font-size: 0.88rem; }
+    .rl { color: #fcd34d; font-size: 0.9rem; }
+    .badge { font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+    .badge.party { background: #1d4ed8; color: #fff; }
+    .badge.haven { background: #14532d; color: #bbf7d0; }
+    .badge.wild { background: #7f1d1d; color: #fecaca; }
+    .badge.warn { background: #78350f; color: #fde68a; }
+    .bar-bg { background: #2e2e2e; height: 8px; border-radius: 999px; overflow: hidden; margin: 4px 0 10px; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-label { margin: 6px 0 0; font-size: 0.82rem; color: #d4d4d8; }
+    nav { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a { color: #d4d4d8; text-decoration: none; padding: 6px 12px; border-radius: 6px; background: #262626; font-size: 0.9rem; }
+    nav a.active { background: #2e5cb8; color: #fff; font-weight: 600; }
+    .filter-form { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-form input { background: #141414; border: 1px solid #444; color: #fff; padding: 6px 10px; border-radius: 6px; flex: 1; min-width: 160px; }
+    .filter-form button { background: #2e5cb8; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+    .btn-clear { color: #a3a3a3; align-self: center; font-size: 0.85rem; text-decoration: none; }
+    .mermaid { overflow-x: auto; padding: 10px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #2e2e2e; vertical-align: top; }
+    th { color: #93c5fd; }
+    code { background: #262626; padding: 2px 5px; border-radius: 4px; font-size: 0.85em; }
+    pre { white-space: pre-wrap; word-wrap: break-word; background: #141414; padding: 12px; border-radius: 6px; font-size: 0.82rem; overflow-x: auto; }
+    details summary { cursor: pointer; color: #93c5fd; font-size: 0.85rem; margin-top: 6px; }
+  
+    .script-card { background: #18181b; border: 1px solid #333; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .script-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #2e2e32; padding-bottom: 8px; margin-bottom: 12px; }
+    .script-title { font-weight: 700; color: #f4f4f5; font-size: 1rem; }
+    .script-meta { color: #a1a1aa; font-size: 0.82rem; }
+    .script-line { display: grid; grid-template-columns: 140px 1fr; gap: 12px; padding: 6px 0; align-items: start; }
+    .script-speaker { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; text-align: right; padding-top: 2px; color: #93c5fd; }
+    .script-speaker.dm { color: #a1a1aa; }
+    .script-speaker.npc { color: #fbbf24; }
+    .script-speaker.rl { color: #fcd34d; }
+    .script-body { line-height: 1.5; font-size: 0.94rem; color: #e4e4e7; }
+    .script-body.stage { color: #a1a1aa; font-style: italic; }
+    .script-body.dialogue { border-left: 3px solid #3b82f6; padding-left: 10px; color: #f8fafc; background: rgba(59, 130, 246, 0.07); border-radius: 0 6px 6px 0; padding-top: 4px; padding-bottom: 4px; }
+    .script-body.dialogue.npc { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.07); }
+    .script-body.roll { font-size: 0.82rem; color: #cbd5e1; background: #141416; border: 1px solid #27272a; border-radius: 6px; padding: 6px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .script-notes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .script-pill { font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; background: #27272a; color: #d4d4d8; border: 1px solid #3f3f46; }
+    @media (max-width: 640px) {
+      .script-line { grid-template-columns: 1fr; gap: 2px; }
+      .script-speaker { text-align: left; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>D&D Living World — Day 2 (Dusk · Thin autumn mist)</h1>
+    <div class="meta">Party at: <b>The Weeping Mill Cellar</b> · Hours Since Rest: 9.22 · Auto-refreshes every 30s</div>
+    <nav><a href="index.html" class="">Map & Atlas</a> <a href="party.html" class="">Party</a> <a href="quests.html" class="">Quests, Factions & NPCs</a> <a href="chronicle.html" class="">Chronicle</a> <a href="lore.html" class="active">Lore & Audit</a></nav>
+  </div>
+  <div class='card'><h3>Campaign Recap</h3><pre># Campaign Recap (Updated Tick 50)
+
+After neutralizing the Clockwork Oak’s immediate surge, the party advances to level 3 and uses Bram’s druidic senses to trace the Jester’s residual magic toward the Weeping Mill’s hidden cellar. Guided by the faint, rhythmic warmth of the anchor, the trio descends a damp spiral staircase into a chamber dominated by a massive, silver-veined gear mechanism. As the Jester’s Court tightens the mechanical weave, the gear accelerates, prompting Kaelen to hold the line while Bram identifies a pulsating central pivot within the teeth. Bram begins casting a binding spell to still the mechanical heart, channeling nature’s energy to disrupt the Jester’s control. The party maintains a tight formation in the cold, metallic air, aware that the anchor’s reaction signals the Jester’s direct awareness of their presence.
+
+## Recent Canon Facts
+- Oren the Miller has been released from the Jester&#x27;s compulsion and can provide firsthand accounts of the transmutation patterns.
+- Oren the Miller confirms the Silver Jester&#x27;s pranks are rhythmic and tied to the moon&#x27;s phase, with the next major transmutation expected within three days.
+- Oren the Miller has been successfully escorted from the Weeping Mill and is now under the party&#x27;s protection, bringing firsthand testimony regarding the Jester&#x27;s lunar schedule.
+- The party has successfully escorted Oren from the Weeping Mill and is now traveling toward Oakhaven with the Watch&#x27;s support.
+- The Silver Jester&#x27;s pranks are synchronized with the &#x27;Clockwork Oak,&#x27; a mechanical construct hidden within the Weeping Mill&#x27;s roots that measures the lunar cycle.
+- The pulsing silver sigil on the Old Mill Road is a rhythmic beacon, not an immediate trap, marking the countdown to the next major transmutation.
+- The party has successfully navigated the pulsing sigil and is now firmly on the path to Oakhaven, with the countdown to the next transmutation clearly active.
+- The Silver Jester&#x27;s next major transmutation is imminent, triggered by the pulsing sigil on the Old Mill Road.
+- The immediate transmutation threat has been neutralized; Oren&#x27;s bark-like skin is receding.
+- The party is advancing on Oakhaven under the Jester&#x27;s lingering influence, with Oren providing stable testimony.
+- The party has arrived at Oakhaven with Oren, ready to deliver testimony to the Watch.
+- Oren the Miller has been successfully delivered to the Oakhaven Watch and is providing testimony regarding the Silver Jester&#x27;s lunar schedule.
+- The Oakhaven Watch has confirmed that the victims&#x27; transmutations are synchronized with the lunar cycle, mirroring the pattern Oren described.
+- The party has exited the Oakhaven Watch Station and is traveling back toward the Weeping Mill to investigate the Clockwork Oak, following the pulse of the Jester&#x27;s magic.
+- The Clockwork Oak is actively pulsing with lunar energy, serving as the anchor for the Jester&#x27;s next transmutation.
+- The Silver Jester&#x27;s transmutations are not random; they are synchronized with the mechanical heartbeat of the Clockwork Oak, meaning the Oak&#x27;s &#x27;winding&#x27; dictates the victims&#x27; timing.
+- The Clockwork Oak&#x27;s ticking has synchronized with the Jester&#x27;s heartbeat, making the entire Weeping Mill a volatile transmutation zone.
+- The Clockwork Oak&#x27;s roots are semi-sentient and can be severed to disrupt the Jester&#x27;s control.
+- The immediate transmutation threat is neutralized, but the Jester&#x27;s hold on the Clockwork Oak remains tenuous.
+- The Jester&#x27;s true anchor is located at the Weeping Mill, though not at the Clockwork Oak itself, suggesting a secondary, more elusive nexus nearby.
+- Bram confirms that the Jester&#x27;s true anchor is located at the Weeping Mill, though not at the Clockwork Oak itself, suggesting a secondary, more elusive nexus nearby.
+- The Jester&#x27;s true anchor is located behind the warped cellar door beneath the grain store of the Weeping Mill.
+- The Weeping Mill Cellar contains the Jester&#x27;s true anchor: a massive, silver-veined gear mechanism embedded in the stone floor, currently rotating slowly.
+- The Jester&#x27;s true anchor is located behind the warped cellar door beneath the grain store of the Weeping Mill, specifically in the cellar where the party now stands.
+- Bram has identified the central pivot of the Jester&#x27;s anchor in the Weeping Mill Cellar, revealing a potential weak point for disablement.
+- The Jester&#x27;s anchor is currently synchronized with the Clockwork Oak&#x27;s heartbeat, meaning any disruption to the Oak will destabilize the cellar&#x27;s mechanism.
+- Bram has pinpointed the central pivot of the Jester&#x27;s anchor in the Weeping Mill Cellar, revealing a potential weak point for disablement.
+- The Jester&#x27;s anchor mechanism in the Weeping Mill Cellar has been temporarily bound by druidic magic, slowing its rotation and stabilizing the local transmutation field.
+- The Jester&#x27;s anchor mechanism is temporarily bound by druidic magic, slowing its rotation and stabilizing the local transmutation field.
+- The Jester&#x27;s true anchor in the Weeping Mill Cellar is permanently bound and dormant, no longer synchronized with the Clockwork Oak&#x27;s surge.
+</pre></div><div class='card'><h3>World Audit</h3><pre># World Growth &amp; Consistency Audit
+
+## Tick 12 · Day 1
+- **Consistency Issues:** None
+- **Faction Tick:** silver_jester (The Silver Jester&#x27;s latest prank manifests as a flock of crows with silver-leaf wings descending upon the Weeping Mill, forcing the miller&#x27;s livestock into a bizarre, synchronized dance. The transmutation trail from the Crooked Goose Inn now visibly thickens as it merges with this localized cluster of wild magic.)
+- **New Location:** The Jester&#x27;s Grove
+
+## Tick 24 · Day 2
+- **Consistency Issues:** None
+- **Faction Tick:** silver_jester (The Silver Jester&#x27;s Court marks the Old Mill Road with a fresh, pulsing silver sigil, turning the rutted lane into a stage for the next transmutation. The rhythmic ticking of a hidden clockwork heart echoes from the mist, signaling the countdown to the moon&#x27;s peak.)
+- **New Location:** The Clockwork Oak
+
+## Tick 36 · Day 2
+- **Consistency Issues:** None
+- **Faction Tick:** silver_jester (The Silver Jester’s Court shifts the Weeping Mill&#x27;s gears, turning the Clockwork Oak&#x27;s ticking into a frantic, rhythmic drumming that echoes across the valley. The next transmutation is no longer imminent—it has begun.)
+- **New Location:** The Clockwork Oak
+
+## Tick 48 · Day 2
+- **Consistency Issues:** None
+- **Faction Tick:** silver_jester (The Silver Jester&#x27;s Court tightens the mechanical weave, causing the silver-veined gear in the cellar to spin faster as it senses the party&#x27;s presence.)
+- **New Location:** The Gear Room Upper
+
+</pre></div><div class='card'><h3>Relics</h3><pre># Relics &amp; Notable Items
+
+*No legendary relics cataloged yet.*
+</pre></div><div class='card'><h3>Graveyard</h3><pre># The Fallen of the Ashen Fen
+
+*No heroes have fallen yet.*</pre></div><div class='card'><h3>Rules Lawyer Log (15)</h3><table><thead><tr><th>Tick</th><th>PC</th><th>Legal</th><th>Ruling</th></tr></thead><tbody><tr><td>53</td><td>Bram Hallow</td><td>True</td><td>The action is a valid standard action to cast a spell (implied by the surge of magic and slot usage) or a full-round action to channel, both of which are legal for a Druid 3 with available slots.</td></tr><tr><td>53</td><td>Elara Vane</td><td>True</td><td>Keeping watch is a standard action that does not require spell slots or daily abilities, and the fatigue condition does not prevent this action.</td></tr><tr><td>52</td><td>Bram Hallow</td><td>True</td><td>The action is a standard move and declaration of intent, which is fully legal and does not consume any resources.</td></tr><tr><td>52</td><td>Elara Vane</td><td>True</td><td>Keeping watch is a standard action that does not require spell slots or daily abilities, and the fatigue condition does not prevent this action.</td></tr><tr><td>51</td><td>Bram Hallow</td><td>False</td><td>The spell &#x27;Binding&#x27; is a 7th-level spell, but Bram only has 0th and 1st-level spell slots remaining.</td></tr><tr><td>50</td><td>Bram Hallow</td><td>False</td><td>The action is illegal because the PC is attempting to cast a spell (implied by &#x27;binding spell&#x27; and &#x27;concentrating&#x27;) but no specific spell is defined in the SRD context or known list, and the description suggests a standard action that conflicts with the movement already taken (taking a step) unless it is a Quickened spell or the movement is part of a full action, which is not specified. Additionally, a 3rd-level Druid does not have access to a generic &#x27;binding spell&#x27; that slows gears without a specific spell name like Entangle or Hold Person, and the slot usage is ambiguous.</td></tr><tr><td>50</td><td>Kaelen Thorne</td><td>True</td><td>The action is a standard move and speak action (or free action if only speaking) to maintain a defensive stance and communicate, which is fully legal for a Fighter with no active conditions or resource costs.</td></tr><tr><td>49</td><td>Bram Hallow</td><td>True</td><td>The action is a standard move and verbal declaration; no spell is cast, so no slots are consumed.</td></tr><tr><td>48</td><td>Bram Hallow</td><td>True</td><td>The action consists of a move and a standard action to speak, which are standard combat actions requiring no specific class features or spell slots.</td></tr><tr><td>48</td><td>Kaelen Thorne</td><td>True</td><td>The action is a standard social interaction and minor physical movement (tapping pommel) that does not require a specific skill check or resource expenditure.</td></tr><tr><td>47</td><td>Bram Hallow</td><td>True</td><td>The action is a free action (sensing) and a move action (raising staff), which are legal without consuming resources.</td></tr><tr><td>46</td><td>Bram Hallow</td><td>True</td><td>The action consists of movement and speaking, which are free actions, and does not consume any resources or require a check.</td></tr><tr><td>46</td><td>Kaelen Thorne</td><td>True</td><td>The action consists of standard movement and a free action to listen, which are fully legal for a Fighter with no active conditions or resource costs.</td></tr><tr><td>44</td><td>Bram Hallow</td><td>True</td><td>The action is a standard move and speak action, which is always legal.</td></tr><tr><td>42</td><td>Bram Hallow</td><td>True</td><td>The action is a standard action to cast Detect Magic, which is a 1st-level spell available to a 3rd-level Druid.</td></tr></tbody></table></div><div class='card'><h3>World Growth Log (4)</h3><table><thead><tr><th>Tick</th><th>Faction Event</th><th>New Location</th><th>Issues</th></tr></thead><tbody><tr><td>48</td><td>The Silver Jester&#x27;s Court tightens the mechanical weave, causing the silver-veined gear in the cellar to spin faster as it senses the party&#x27;s presence.</td><td>The Gear Room Upper</td><td>None</td></tr><tr><td>36</td><td>The Silver Jester’s Court shifts the Weeping Mill&#x27;s gears, turning the Clockwork Oak&#x27;s ticking into a frantic, rhythmic drumming that echoes across the valley. The next transmutation is no longer imminent—it has begun.</td><td>The Clockwork Oak</td><td>None</td></tr><tr><td>24</td><td>The Silver Jester&#x27;s Court marks the Old Mill Road with a fresh, pulsing silver sigil, turning the rutted lane into a stage for the next transmutation. The rhythmic ticking of a hidden clockwork heart echoes from the mist, signaling the countdown to the moon&#x27;s peak.</td><td>The Clockwork Oak</td><td>None</td></tr><tr><td>12</td><td>The Silver Jester&#x27;s latest prank manifests as a flock of crows with silver-leaf wings descending upon the Weeping Mill, forcing the miller&#x27;s livestock into a bizarre, synchronized dance. The transmutation trail from the Crooked Goose Inn now visibly thickens as it merges with this localized cluster of wild magic.</td><td>The Jester&#x27;s Grove</td><td>None</td></tr></tbody></table></div>
+
+<style>
+@keyframes pulseRing {
+  0%   { r: 16; opacity: 0.9; stroke-width: 3; }
+  70%  { r: 28; opacity: 0.0; stroke-width: 1; }
+  100% { r: 28; opacity: 0.0; }
+}
+.pulse-active { animation: pulseRing 2s ease-out infinite; pointer-events: none; }
+.pulse-combat { stroke: #ef4444 !important; animation-duration: 1.1s; }
+#live-hud {
+  position: fixed; right: 16px; bottom: 16px; width: 340px; max-height: 46vh;
+  background: rgba(15, 23, 42, 0.94); border: 1px solid #334155;
+  border-radius: 12px; padding: 12px; color: #e2e8f0;
+  font-family: system-ui, -apple-system, sans-serif; font-size: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.55); z-index: 9999;
+  display: flex; flex-direction: column; gap: 8px; backdrop-filter: blur(8px);
+}
+#live-hud-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 13px; border-bottom: 1px solid #334155; padding-bottom: 6px;
+}
+.live-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: #22c55e; margin-right: 6px; box-shadow: 0 0 8px #22c55e;
+}
+.live-dot.combat { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+#live-feed-list { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.lf-item {
+  background: rgba(30, 41, 59, 0.85); border: 1px solid #334155;
+  border-radius: 8px; padding: 6px 8px; line-height: 1.35;
+}
+.lf-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.lf-b {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+  background: #334155; color: #f8fafc;
+}
+.lf-b.mover  { background: #92400e; color: #fde68a; }
+.lf-b.banter { background: #581c87; color: #e9d5ff; }
+.lf-b.combat { background: #991b1b; color: #fecaca; }
+.lf-b.pacing { background: #1e40af; color: #bfdbfe; }
+.lf-b.rest   { background: #166534; color: #bbf7d0; }
+.mover-bar-bg { background: #1e293b; height: 5px; border-radius: 4px; overflow: hidden; margin-top: 3px; }
+.mover-bar-fg { background: linear-gradient(90deg,#f59e0b,#ef4444); height: 100%; }
+</style>
+<div id="live-hud">
+  <div id="live-hud-head" style="cursor:pointer;user-select:none;" title="Click to collapse/expand">
+    <span><span id="live-dot" class="live-dot"></span>Live World Feed <span id="live-hud-caret" style="color:#94a3b8;font-size:11px;margin-left:4px;">▾</span></span>
+    <span id="live-clock" style="color:#94a3b8;font-weight:500;">Syncing…</span>
+  </div>
+  <div id="live-hud-body" style="display:flex;flex-direction:column;gap:8px;">
+    <div id="live-movers" style="display:flex;flex-direction:column;gap:4px;"></div>
+    <div id="live-feed-list" style="max-height:360px;overflow-y:auto;padding-right:4px;"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const hudHead = document.getElementById('live-hud-head');
+  const hudBody = document.getElementById('live-hud-body');
+  const hudCaret = document.getElementById('live-hud-caret');
+  function setCollapsed(c){
+    if(!hudBody) return;
+    hudBody.style.display = c ? 'none' : 'flex';
+    if(hudHead) hudHead.style.borderBottom = c ? 'none' : '1px solid #334155';
+    if(hudHead) hudHead.style.paddingBottom = c ? '0' : '6px';
+    if(hudCaret) hudCaret.textContent = c ? '▸' : '▾';
+    try{ localStorage.setItem('dnd_live_hud_collapsed', c ? '1' : '0'); }catch(e){}
+  }
+  if(hudHead){
+    let init = false;
+    try{ init = localStorage.getItem('dnd_live_hud_collapsed') === '1'; }catch(e){}
+    setCollapsed(init);
+    hudHead.addEventListener('click', () => {
+      const cur = hudBody && hudBody.style.display === 'none';
+      setCollapsed(!cur);
+    });
+  }
+  function badgeClass(note){
+    const n = String(note).toUpperCase();
+    if(n.startsWith('MOVER')) return 'mover';
+    if(n.startsWith('BANTER')) return 'banter';
+    if(n.startsWith('COMBAT')) return 'combat';
+    if(n.startsWith('PACING')) return 'pacing';
+    if(n.includes('REST') || n.startsWith('HP:')) return 'rest';
+    return '';
+  }
+  async function poll(){
+    try{
+      const r = await fetch('/api/feed', {cache:'no-store'});
+      if(!r.ok) return;
+      const d = await r.json();
+      const dot = document.getElementById('live-dot');
+      const clk = document.getElementById('live-clock');
+      const inCbt = d.combat && d.combat.active;
+      dot.className = inCbt ? 'live-dot combat' : 'live-dot';
+      clk.textContent = `Day ${d.day} · ${d.time_of_day} · Tick ${d.tick}` + (inCbt ? ` · ⚔️ R${d.combat.round}` : '');
+
+      // Dramatic Movers progress bars
+      const mv = document.getElementById('live-movers');
+      if(d.movers && d.movers.length){
+        mv.innerHTML = d.movers.map(m => {
+          const pct = Math.min(100, Math.round(((m.progress||0)/5)*100));
+          return `<div style="font-size:11px;">
+            <div style="display:flex;justify-content:space-between;">
+              <strong style="color:#fde68a;">${m.name}</strong>
+              <span style="color:#94a3b8;">${m.progress||0}/5 · ${m.location||''}</span>
+            </div>
+            <div class="mover-bar-bg"><div class="mover-bar-fg" style="width:${pct}%"></div></div>
+          </div>`;
+        }).join('');
+      }
+
+      // Latest events ticker
+      const list = document.getElementById('live-feed-list');
+      list.innerHTML = (d.events || []).map(ev => {
+        const notes = (ev.status_notes || []).map(n =>
+          `<span class="lf-b ${badgeClass(n)}">${String(n).slice(0,48)}</span>`
+        ).join('');
+        return `<div class="lf-item">
+          <div style="display:flex;justify-content:space-between;color:#94a3b8;font-size:10px;">
+            <span>Tick ${ev.tick} · ${ev.location_id||''}</span>
+            <span>${ev.time_of_day||''}</span>
+          </div>
+          <div style="margin-top:2px;">${ev.narration ? ev.narration + '…' : (ev.pc||'')}</div>
+          ${notes ? `<div class="lf-badges">${notes}</div>` : ''}
+        </div>`;
+      }).join('');
+    }catch(e){}
+  }
+  poll();
+  setInterval(poll, 15000);
+})();
+</script>
+</body>
+</html>

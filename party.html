@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="30">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D&D Living World</title>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+  </script>
+  <style>
+    body { background: #121212; color: #e5e5e5; font-family: system-ui, sans-serif; margin: 0; padding: 20px; }
+    .card { background: #1c1c1c; border: 1px solid #333; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    h2 { margin: 12px 0 8px; font-size: 1.15rem; color: #93c5fd; }
+    h3 { margin: 0 0 6px; }
+    .meta { color: #a3a3a3; font-size: 0.88rem; }
+    .rl { color: #fcd34d; font-size: 0.9rem; }
+    .badge { font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+    .badge.party { background: #1d4ed8; color: #fff; }
+    .badge.haven { background: #14532d; color: #bbf7d0; }
+    .badge.wild { background: #7f1d1d; color: #fecaca; }
+    .badge.warn { background: #78350f; color: #fde68a; }
+    .bar-bg { background: #2e2e2e; height: 8px; border-radius: 999px; overflow: hidden; margin: 4px 0 10px; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-label { margin: 6px 0 0; font-size: 0.82rem; color: #d4d4d8; }
+    nav { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a { color: #d4d4d8; text-decoration: none; padding: 6px 12px; border-radius: 6px; background: #262626; font-size: 0.9rem; }
+    nav a.active { background: #2e5cb8; color: #fff; font-weight: 600; }
+    .filter-form { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-form input { background: #141414; border: 1px solid #444; color: #fff; padding: 6px 10px; border-radius: 6px; flex: 1; min-width: 160px; }
+    .filter-form button { background: #2e5cb8; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+    .btn-clear { color: #a3a3a3; align-self: center; font-size: 0.85rem; text-decoration: none; }
+    .mermaid { overflow-x: auto; padding: 10px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #2e2e2e; vertical-align: top; }
+    th { color: #93c5fd; }
+    code { background: #262626; padding: 2px 5px; border-radius: 4px; font-size: 0.85em; }
+    pre { white-space: pre-wrap; word-wrap: break-word; background: #141414; padding: 12px; border-radius: 6px; font-size: 0.82rem; overflow-x: auto; }
+    details summary { cursor: pointer; color: #93c5fd; font-size: 0.85rem; margin-top: 6px; }
+  
+    .script-card { background: #18181b; border: 1px solid #333; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .script-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #2e2e32; padding-bottom: 8px; margin-bottom: 12px; }
+    .script-title { font-weight: 700; color: #f4f4f5; font-size: 1rem; }
+    .script-meta { color: #a1a1aa; font-size: 0.82rem; }
+    .script-line { display: grid; grid-template-columns: 140px 1fr; gap: 12px; padding: 6px 0; align-items: start; }
+    .script-speaker { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; text-align: right; padding-top: 2px; color: #93c5fd; }
+    .script-speaker.dm { color: #a1a1aa; }
+    .script-speaker.npc { color: #fbbf24; }
+    .script-speaker.rl { color: #fcd34d; }
+    .script-body { line-height: 1.5; font-size: 0.94rem; color: #e4e4e7; }
+    .script-body.stage { color: #a1a1aa; font-style: italic; }
+    .script-body.dialogue { border-left: 3px solid #3b82f6; padding-left: 10px; color: #f8fafc; background: rgba(59, 130, 246, 0.07); border-radius: 0 6px 6px 0; padding-top: 4px; padding-bottom: 4px; }
+    .script-body.dialogue.npc { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.07); }
+    .script-body.roll { font-size: 0.82rem; color: #cbd5e1; background: #141416; border: 1px solid #27272a; border-radius: 6px; padding: 6px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .script-notes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .script-pill { font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; background: #27272a; color: #d4d4d8; border: 1px solid #3f3f46; }
+    @media (max-width: 640px) {
+      .script-line { grid-template-columns: 1fr; gap: 2px; }
+      .script-speaker { text-align: left; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>D&D Living World — Day 2 (Dusk · Thin autumn mist)</h1>
+    <div class="meta">Party at: <b>The Weeping Mill Cellar</b> · Hours Since Rest: 9.22 · Auto-refreshes every 30s</div>
+    <nav><a href="index.html" class="">Map & Atlas</a> <a href="party.html" class="active">Party</a> <a href="quests.html" class="">Quests, Factions & NPCs</a> <a href="chronicle.html" class="">Chronicle</a> <a href="lore.html" class="">Lore & Audit</a></nav>
+  </div>
+  
+        <div class="card">
+          <div class="card-head">
+            <h3>Elara Vane — Human Rogue 3 (Lv3)</h3>
+            <span class="badge haven">Fatigue: none (9.22h)</span>
+          </div>
+          <div class="meta">AC 14 · BAB +2 · 25 gp · Voice: <code>muse-glimmer-1.5-30b-uncensored</code></div>
+          <p class="bar-label">HP: 24/26</p><div class="bar-bg"><div class="bar-fill" style="width:92%;background:#22c55e"></div></div>
+          <p class="bar-label">XP: 4400/6000</p><div class="bar-bg"><div class="bar-fill" style="width:73%;background:#a855f7"></div></div>
+          <p><b>Scores:</b> STR <b>10</b> · DEX <b>16</b> · CON <b>12</b> · INT <b>12</b> · WIS <b>11</b> · CHA <b>13</b> &nbsp;|&nbsp; <b>Saves:</b> fort +2 / ref +4 / will +1 / Fort +1 / Ref +3 / Will +0</p>
+          <p><b>Feats:</b> Alertness &nbsp;|&nbsp; <b>Conditions:</b> fatigue</p>
+          <p><b>Magic:</b> None</p>
+          <p><b>Inventory:</b> dagger, leather armor, thieves&#x27; tools, waterskin, rations x2</p>
+          <p><b>Goal:</b> Uncover the source of the &#x27;pranks&#x27; and expose the wizard&#x27;s vanity, proving that control is more important than amusement.</p>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Kaelen Thorne — Human Fighter 3 (Lv3)</h3>
+            <span class="badge haven">Fatigue: none (9.22h)</span>
+          </div>
+          <div class="meta">AC 15 · BAB +2 · 25 gp · Voice: <code>gemma4-31b-heretic</code></div>
+          <p class="bar-label">HP: 29/29</p><div class="bar-bg"><div class="bar-fill" style="width:100%;background:#22c55e"></div></div>
+          <p class="bar-label">XP: 4400/6000</p><div class="bar-bg"><div class="bar-fill" style="width:73%;background:#a855f7"></div></div>
+          <p><b>Scores:</b> STR <b>15</b> · DEX <b>12</b> · CON <b>14</b> · INT <b>10</b> · WIS <b>12</b> · CHA <b>10</b> &nbsp;|&nbsp; <b>Saves:</b> fort +4 / ref +1 / will +1 / Fort +2 / Ref +1 / Will +1</p>
+          <p><b>Feats:</b> Power Attack &nbsp;|&nbsp; <b>Conditions:</b> healthy</p>
+          <p><b>Magic:</b> None</p>
+          <p><b>Inventory:</b> longsword, heavy wooden shield, chain shirt, waterskin, rations x2</p>
+          <p><b>Goal:</b> Clear his name by exposing the source of the valley&#x27;s &#x27;madness&#x27; and earning the Oakhaven Watch&#x27;s trust.</p>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Bram Hallow — Human Druid 3 (Lv3)</h3>
+            <span class="badge haven">Fatigue: none (9.22h)</span>
+          </div>
+          <div class="meta">AC 13 · BAB +2 · 25 gp · Voice: <code>dolphin3-mistral-24b</code></div>
+          <p class="bar-label">HP: 26/26</p><div class="bar-bg"><div class="bar-fill" style="width:100%;background:#22c55e"></div></div>
+          <p class="bar-label">XP: 4400/6000</p><div class="bar-bg"><div class="bar-fill" style="width:73%;background:#a855f7"></div></div>
+          <p><b>Scores:</b> STR <b>10</b> · DEX <b>12</b> · CON <b>14</b> · INT <b>10</b> · WIS <b>16</b> · CHA <b>12</b> &nbsp;|&nbsp; <b>Saves:</b> fort +4 / ref +1 / will +2 / Fort +2 / Ref +1 / Will +3</p>
+          <p><b>Feats:</b> Trackless Step &nbsp;|&nbsp; <b>Conditions:</b> healthy</p>
+          <p><b>Magic:</b> Slots: L0:4/4, L1:4/4 · Daily: Wild Shape (Can transform into a Small or Medium beast once per day, choosing from forms known to druids.), Nature&#x27;s Healing (Can use Heal to stabilize a dying creature or remove fatigue as a standard action.)</p>
+          <p><b>Inventory:</b> wooden shield, spear, druidic focus, leather armor, rations x3, waterskin, herbal pouch</p>
+          <p><b>Goal:</b> Find the source of the &#x27;wrongness&#x27; in the valley&#x27;s wildlife and ensure the wizard&#x27;s pranks don&#x27;t become permanent curses.</p>
+        </div>
+
+<style>
+@keyframes pulseRing {
+  0%   { r: 16; opacity: 0.9; stroke-width: 3; }
+  70%  { r: 28; opacity: 0.0; stroke-width: 1; }
+  100% { r: 28; opacity: 0.0; }
+}
+.pulse-active { animation: pulseRing 2s ease-out infinite; pointer-events: none; }
+.pulse-combat { stroke: #ef4444 !important; animation-duration: 1.1s; }
+#live-hud {
+  position: fixed; right: 16px; bottom: 16px; width: 340px; max-height: 46vh;
+  background: rgba(15, 23, 42, 0.94); border: 1px solid #334155;
+  border-radius: 12px; padding: 12px; color: #e2e8f0;
+  font-family: system-ui, -apple-system, sans-serif; font-size: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.55); z-index: 9999;
+  display: flex; flex-direction: column; gap: 8px; backdrop-filter: blur(8px);
+}
+#live-hud-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 13px; border-bottom: 1px solid #334155; padding-bottom: 6px;
+}
+.live-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: #22c55e; margin-right: 6px; box-shadow: 0 0 8px #22c55e;
+}
+.live-dot.combat { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+#live-feed-list { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.lf-item {
+  background: rgba(30, 41, 59, 0.85); border: 1px solid #334155;
+  border-radius: 8px; padding: 6px 8px; line-height: 1.35;
+}
+.lf-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.lf-b {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+  background: #334155; color: #f8fafc;
+}
+.lf-b.mover  { background: #92400e; color: #fde68a; }
+.lf-b.banter { background: #581c87; color: #e9d5ff; }
+.lf-b.combat { background: #991b1b; color: #fecaca; }
+.lf-b.pacing { background: #1e40af; color: #bfdbfe; }
+.lf-b.rest   { background: #166534; color: #bbf7d0; }
+.mover-bar-bg { background: #1e293b; height: 5px; border-radius: 4px; overflow: hidden; margin-top: 3px; }
+.mover-bar-fg { background: linear-gradient(90deg,#f59e0b,#ef4444); height: 100%; }
+</style>
+<div id="live-hud">
+  <div id="live-hud-head" style="cursor:pointer;user-select:none;" title="Click to collapse/expand">
+    <span><span id="live-dot" class="live-dot"></span>Live World Feed <span id="live-hud-caret" style="color:#94a3b8;font-size:11px;margin-left:4px;">▾</span></span>
+    <span id="live-clock" style="color:#94a3b8;font-weight:500;">Syncing…</span>
+  </div>
+  <div id="live-hud-body" style="display:flex;flex-direction:column;gap:8px;">
+    <div id="live-movers" style="display:flex;flex-direction:column;gap:4px;"></div>
+    <div id="live-feed-list" style="max-height:360px;overflow-y:auto;padding-right:4px;"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const hudHead = document.getElementById('live-hud-head');
+  const hudBody = document.getElementById('live-hud-body');
+  const hudCaret = document.getElementById('live-hud-caret');
+  function setCollapsed(c){
+    if(!hudBody) return;
+    hudBody.style.display = c ? 'none' : 'flex';
+    if(hudHead) hudHead.style.borderBottom = c ? 'none' : '1px solid #334155';
+    if(hudHead) hudHead.style.paddingBottom = c ? '0' : '6px';
+    if(hudCaret) hudCaret.textContent = c ? '▸' : '▾';
+    try{ localStorage.setItem('dnd_live_hud_collapsed', c ? '1' : '0'); }catch(e){}
+  }
+  if(hudHead){
+    let init = false;
+    try{ init = localStorage.getItem('dnd_live_hud_collapsed') === '1'; }catch(e){}
+    setCollapsed(init);
+    hudHead.addEventListener('click', () => {
+      const cur = hudBody && hudBody.style.display === 'none';
+      setCollapsed(!cur);
+    });
+  }
+  function badgeClass(note){
+    const n = String(note).toUpperCase();
+    if(n.startsWith('MOVER')) return 'mover';
+    if(n.startsWith('BANTER')) return 'banter';
+    if(n.startsWith('COMBAT')) return 'combat';
+    if(n.startsWith('PACING')) return 'pacing';
+    if(n.includes('REST') || n.startsWith('HP:')) return 'rest';
+    return '';
+  }
+  async function poll(){
+    try{
+      const r = await fetch('/api/feed', {cache:'no-store'});
+      if(!r.ok) return;
+      const d = await r.json();
+      const dot = document.getElementById('live-dot');
+      const clk = document.getElementById('live-clock');
+      const inCbt = d.combat && d.combat.active;
+      dot.className = inCbt ? 'live-dot combat' : 'live-dot';
+      clk.textContent = `Day ${d.day} · ${d.time_of_day} · Tick ${d.tick}` + (inCbt ? ` · ⚔️ R${d.combat.round}` : '');
+
+      // Dramatic Movers progress bars
+      const mv = document.getElementById('live-movers');
+      if(d.movers && d.movers.length){
+        mv.innerHTML = d.movers.map(m => {
+          const pct = Math.min(100, Math.round(((m.progress||0)/5)*100));
+          return `<div style="font-size:11px;">
+            <div style="display:flex;justify-content:space-between;">
+              <strong style="color:#fde68a;">${m.name}</strong>
+              <span style="color:#94a3b8;">${m.progress||0}/5 · ${m.location||''}</span>
+            </div>
+            <div class="mover-bar-bg"><div class="mover-bar-fg" style="width:${pct}%"></div></div>
+          </div>`;
+        }).join('');
+      }
+
+      // Latest events ticker
+      const list = document.getElementById('live-feed-list');
+      list.innerHTML = (d.events || []).map(ev => {
+        const notes = (ev.status_notes || []).map(n =>
+          `<span class="lf-b ${badgeClass(n)}">${String(n).slice(0,48)}</span>`
+        ).join('');
+        return `<div class="lf-item">
+          <div style="display:flex;justify-content:space-between;color:#94a3b8;font-size:10px;">
+            <span>Tick ${ev.tick} · ${ev.location_id||''}</span>
+            <span>${ev.time_of_day||''}</span>
+          </div>
+          <div style="margin-top:2px;">${ev.narration ? ev.narration + '…' : (ev.pc||'')}</div>
+          ${notes ? `<div class="lf-badges">${notes}</div>` : ''}
+        </div>`;
+      }).join('');
+    }catch(e){}
+  }
+  poll();
+  setInterval(poll, 15000);
+})();
+</script>
+</body>
+</html>
