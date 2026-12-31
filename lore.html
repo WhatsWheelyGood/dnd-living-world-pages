@@ -63,58 +63,67 @@
       .script-speaker { text-align: left; }
     }
 
-  </style>
+  
+/* Chat-bubble alignment: PCs left, DM right */
+.script-line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 6px 0;
+}
+.script-line:has(.script-speaker.dm),
+.script-line:has(.script-speaker.rl) {
+  flex-direction: row-reverse;
+  margin-left: auto;
+  max-width: 86%;
+}
+.script-line:has(.script-speaker.dm) .script-body,
+.script-line:has(.script-speaker.rl) .script-body {
+  background: rgba(30, 58, 138, 0.28);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 12px 12px 2px 12px;
+  padding: 8px 12px;
+  text-align: left;
+}
+.script-line:not(:has(.script-speaker.dm)):not(:has(.script-speaker.rl)) {
+  max-width: 86%;
+}
+.script-line:not(:has(.script-speaker.dm)):not(:has(.script-speaker.rl)) .script-body {
+  background: rgba(39, 39, 42, 0.72);
+  border: 1px solid rgba(82, 82, 91, 0.45);
+  border-radius: 12px 12px 12px 2px;
+  padding: 8px 12px;
+}
+.script-line:has(.script-speaker.dm) .script-speaker,
+.script-line:has(.script-speaker.rl) .script-speaker {
+  text-align: right;
+  min-width: 44px;
+}
+
+</style>
 </head>
 <body>
   <div class="card">
     <h1>D&D Living World — Day 1 (Dusk · Thin autumn mist)</h1>
-    <div class="meta">Party at: <b>The Crooked Goose Inn</b> · Hours Since Rest: 0.41 · Auto-refreshes every 30s</div>
+    <div class="meta">Party at: <b>The Crooked Goose Inn</b> · Hours Since Rest: 0.08 · Auto-refreshes every 30s</div>
     <nav><a href="index.html" class="">Map & Atlas</a> <a href="party.html" class="">Party</a> <a href="quests.html" class="">Quests, Factions & NPCs</a> <a href="chronicle.html" class="">Chronicle</a> <a href="lore.html" class="active">Lore & Audit</a> <a href="ballads.html" class="">Ballads</a> <a href="press.html" class="">Press & Rumors</a></nav>
   </div>
-  <div class='card'><h3>Campaign Recap</h3><pre># Campaign Recap (Updated Tick 10)
+  <div class='card'><h3>Campaign Recap</h3><pre># Campaign Recap (Updated Tick 0)
 
-The party investigates the Crooked Goose inn, where travelers suffer bizarre magical alterations driven by a sadistic wizard. Maren reveals a silver sigil behind her ear, prompting the group to examine Old Bram, who has goat-like knees and an independent, mocking shadow. Elara’s *Detect Magic* confirms the sigils are active transmutation anchors tethering victims to the inn’s structure. Kaelen positions himself defensively, noting the house acts as a living vessel for the Jester’s pranks. Elara deduces that severing the magical connection to the timber will fade the anchors. Rowan Fiddler recalls a miller’s report of an ozone smell emanating from the floorboards beneath the hearth. Elara traces the silvery tether down to this focal point, confirming the hearth is the conduit for the transmutations. The group realizes the entire inn is infected, with the magical cycle resetting as they analyze the source.
+The Jester&#x27;s Flesh: A quiet, mist-bound valley where travelers and villagers are waking up with bizarre, cruel, or absurd magical bodily alterations—extra fingers, mismatched limbs, bark-like skin, or voices replaced by birdsong. Behind it all is a vain, sadistic wizard who thinks involuntary transformation is hilarious art.
 
 ## Recent Canon Facts
 - PARTY GOAL: Uncover who is magically reshaping people against their will, trace the altered victims back to their tormentor, and put a stop to the wizard before the entire valley becomes his punchline.
 - An unknown, vain wizard is secretly altering travelers and villagers with twisted, involuntary transmutation magic purely for his own amusement.
 - Victims of the wizard&#x27;s &#x27;improvements&#x27; often bear a faint, laughing silver sigil behind the ear or under the collarbone—invisible unless closely inspected or detected by magic.
 - The wizard rarely appears in person early on; he prefers leaving bizarre &#x27;pranks&#x27; and altered witnesses in his wake to watch how locals panic.
-- Maren bears the same silver sigil as Bram, suggesting the alteration is spreading or linked to the location.
-- Bram is located in the third room past the tapestry on the second floor.
-- The silver sigil on Bram is an active magical focal point, not just a mark.
-- Bram&#x27;s shadow is an independent entity mirroring his distress, acting as a visible indicator of the wizard&#x27;s active transmutation.
-- Bram&#x27;s shadow mimics his distress independently, and the silver sigil is an active transmutation anchor.
-- Maren&#x27;s sigil is now confirmed as an active, pulsing transmutation anchor rather than a static scar.
-- The third room&#x27;s threshold acts as a containment field; the transmutation is tethered to the structure, not the person.
-- The silver sigil acts as an active magical tether linking the host to the Jester’s transmutation power, with the entire inn serving as a living vessel for this effect.
-- The silver sigil’s tether anchors to the inn’s hearth via the old oak roots, making the Crooked Goose Inn itself the primary focal point of the transmutation.
-- The hearth&#x27;s ozone draft intensifies as Kaelen moves, suggesting the transmutation anchor is primed and reactive to proximity.
-- Bram&#x27;s shadow is mimicking his gestures with increasing precision, often mocking him.
-- The hearth&#x27;s warmth stabilizes the silver sigil&#x27;s tether, confirming the inn&#x27;s structure acts as a containment vessel rather than a source of corruption.
-</pre></div><div class='card'><h3>World Audit</h3><pre># World Growth &amp; Consistency Audit
-
-## Tick 13 · Day 1
-- **Consistency Issues:** [&quot;ORPHAN_NPC: Mira Cinder points to missing location &#x27;watch_post&#x27;.&quot;]
-- **Faction Tick:** silver_jester (The Silver Jester&#x27;s Court stages a bold prank: the shadows of the Crooked Goose Inn&#x27;s patrons detach and bow in unison, confirming the inn is no longer just a vessel but a stage. The Watch&#x27;s disposition sours as they realize their jurisdiction is being rewritten by laughter.)
-- **New Location:** The Watch Post
-
-## Tick 13 · Day 1
-- **Consistency Issues:** [&quot;ORPHAN_NPC: Mira Cinder points to missing location &#x27;watch_post&#x27;.&quot;]
-- **Faction Tick:** silver_jester (The Silver Jester&#x27;s Court tightens the transmutation loop; the hearth&#x27;s ozone draft flares, causing the shadows in the Crooked Goose Inn to detach momentarily from their owners.)
-- **New Location:** None
-
-## Tick 13 · Day 1
-- **Consistency Issues:** [&quot;ORPHAN_NPC: Mira Cinder points to missing location &#x27;watch_post&#x27;.&quot;]
-- **Faction Tick:** silver_jester (The Silver Jester&#x27;s Court tightens its grip on the Crooked Goose, causing the hearth&#x27;s ozone draft to spike as the magical tether snaps taut, preparing for a bold new transmutation.)
-- **New Location:** None
-
-</pre></div><div class='card'><h3>Relics</h3><pre># Relics &amp; Notable Items
+- The latest altered victim is currently residing in the shuttered upstairs room at The Crooked Goose.
+</pre></div><div class='card'><h3>World Audit</h3><pre>(No file yet: lore/world_audit.md)</pre></div><div class='card'><h3>Relics</h3><pre># Relics &amp; Notable Items
 
 *No legendary relics cataloged yet.*
 </pre></div><div class='card'><h3>Graveyard</h3><pre># The Fallen of the Ashen Fen
 
-*No heroes have fallen yet.*</pre></div><div class='card'><h3>Rules Lawyer Log (13)</h3><table><thead><tr><th>Tick</th><th>PC</th><th>Legal</th><th>Ruling</th></tr></thead><tbody><tr><td>14</td><td>Kaelen Vane</td><td>True</td><td>The action is a standard move action to reposition and a free action to inspect the environment, which does not require specific class features or spell slots.</td></tr><tr><td>13</td><td>Elara Voss</td><td>True</td><td>The action is a standard move to close distance and a free action to touch an object, both of which are legal for a Cleric with no active conditions or movement penalties.</td></tr><tr><td>13</td><td>Elara Voss</td><td>True</td><td>The action is a standard social interaction and verbal warning that does not require a specific skill check, spell slot, or daily ability expenditure.</td></tr><tr><td>12</td><td>Oswin</td><td>True</td><td>The action is a standard move and social interaction requiring no special abilities or spell slots.</td></tr><tr><td>13</td><td>Kaelen Vane</td><td>True</td><td>The action is a standard movement and dialogue, requiring no specific class abilities, spell slots, or daily resources.</td></tr><tr><td>12</td><td>Kaelen Vane</td><td>True</td><td>The action is a standard movement and free action (speaking) that does not exceed the character&#x27;s capabilities or resource limits.</td></tr><tr><td>11</td><td>Kaelen Vane</td><td>True</td><td>The action is a standard movement and dialogue, requiring no specific class abilities, spell slots, or daily resources.</td></tr><tr><td>10</td><td>Elara Voss</td><td>True</td><td>The action is a standard social interaction and observation requiring no specific class ability, spell slot, or daily resource expenditure.</td></tr><tr><td>8</td><td>Kaelen Vane</td><td>True</td><td>The action is a standard move and free action (raising shield) to assume a defensive stance, which is fully legal for a Fighter.</td></tr><tr><td>7</td><td>?</td><td>?</td><td></td></tr><tr><td>6</td><td>Oswin</td><td>True</td><td>The action is a standard social interaction and observation, requiring no specific class features, spell slots, or daily abilities.</td></tr><tr><td>4</td><td>Elara Voss</td><td>True</td><td>The action is a standard move and speak action; keeping a spell &#x27;ready&#x27; is a tactical stance that does not consume a spell slot until the spell is actually cast.</td></tr><tr><td>3</td><td>Oswin</td><td>True</td><td>The action is a standard social interaction and movement that does not require specific class features, spell slots, or daily abilities.</td></tr></tbody></table></div><div class='card'><h3>World Growth Log (3)</h3><table><thead><tr><th>Tick</th><th>Faction Event</th><th>New Location</th><th>Issues</th></tr></thead><tbody><tr><td>13</td><td>The Silver Jester&#x27;s Court tightens its grip on the Crooked Goose, causing the hearth&#x27;s ozone draft to spike as the magical tether snaps taut, preparing for a bold new transmutation.</td><td>—</td><td>[&quot;ORPHAN_NPC: Mira Cinder points to missing location &#x27;watch_post&#x27;.&quot;]</td></tr><tr><td>13</td><td>The Silver Jester&#x27;s Court tightens the transmutation loop; the hearth&#x27;s ozone draft flares, causing the shadows in the Crooked Goose Inn to detach momentarily from their owners.</td><td>—</td><td>[&quot;ORPHAN_NPC: Mira Cinder points to missing location &#x27;watch_post&#x27;.&quot;]</td></tr><tr><td>13</td><td>The Silver Jester&#x27;s Court stages a bold prank: the shadows of the Crooked Goose Inn&#x27;s patrons detach and bow in unison, confirming the inn is no longer just a vessel but a stage. The Watch&#x27;s disposition sours as they realize their jurisdiction is being rewritten by laughter.</td><td>The Watch Post</td><td>[&quot;ORPHAN_NPC: Mira Cinder points to missing location &#x27;watch_post&#x27;.&quot;]</td></tr></tbody></table></div>
+*No heroes have fallen yet.*</pre></div><div class='card'><h3>Rules Lawyer Log (1)</h3><table><thead><tr><th>Tick</th><th>PC</th><th>Legal</th><th>Ruling</th></tr></thead><tbody><tr><td>1</td><td>?</td><td>?</td><td></td></tr></tbody></table></div><div class='card'><h3>World Growth Log (0)</h3><table><thead><tr><th>Tick</th><th>Faction Event</th><th>New Location</th><th>Issues</th></tr></thead><tbody><tr><td colspan=4>None yet.</td></tr></tbody></table></div>
 
 <style>
 @keyframes pulseRing {

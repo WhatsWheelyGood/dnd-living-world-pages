@@ -63,17 +63,54 @@
       .script-speaker { text-align: left; }
     }
 
-  </style>
+  
+/* Chat-bubble alignment: PCs left, DM right */
+.script-line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 6px 0;
+}
+.script-line:has(.script-speaker.dm),
+.script-line:has(.script-speaker.rl) {
+  flex-direction: row-reverse;
+  margin-left: auto;
+  max-width: 86%;
+}
+.script-line:has(.script-speaker.dm) .script-body,
+.script-line:has(.script-speaker.rl) .script-body {
+  background: rgba(30, 58, 138, 0.28);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 12px 12px 2px 12px;
+  padding: 8px 12px;
+  text-align: left;
+}
+.script-line:not(:has(.script-speaker.dm)):not(:has(.script-speaker.rl)) {
+  max-width: 86%;
+}
+.script-line:not(:has(.script-speaker.dm)):not(:has(.script-speaker.rl)) .script-body {
+  background: rgba(39, 39, 42, 0.72);
+  border: 1px solid rgba(82, 82, 91, 0.45);
+  border-radius: 12px 12px 12px 2px;
+  padding: 8px 12px;
+}
+.script-line:has(.script-speaker.dm) .script-speaker,
+.script-line:has(.script-speaker.rl) .script-speaker {
+  text-align: right;
+  min-width: 44px;
+}
+
+</style>
 </head>
 <body>
   <div class="card">
     <h1>D&D Living World — Day 1 (Dusk · Thin autumn mist)</h1>
-    <div class="meta">Party at: <b>The Crooked Goose Inn</b> · Hours Since Rest: 0.41 · Auto-refreshes every 30s</div>
+    <div class="meta">Party at: <b>The Crooked Goose Inn</b> · Hours Since Rest: 0.08 · Auto-refreshes every 30s</div>
     <nav><a href="index.html" class="">Map & Atlas</a> <a href="party.html" class="">Party</a> <a href="quests.html" class="">Quests, Factions & NPCs</a> <a href="chronicle.html" class="">Chronicle</a> <a href="lore.html" class="">Lore & Audit</a> <a href="ballads.html" class="">Ballads</a> <a href="press.html" class="active">Press & Rumors</a></nav>
   </div>
   <div class='card'>No broadsheets published yet.</div><div class='card'><h3>Propagating Rumors</h3><table><thead><tr><th>Location</th><th>Hops</th><th>Rel</th><th>Spin</th><th>State</th><th>Claim</th></tr></thead><tbody><tr><td colspan=6>No rumors yet.</td></tr></tbody></table></div><div class='card'><h3>lore/rumor_board.md</h3><pre># The Rusty Lantern Noticeboard — Day 1
 
-- Day 1: Whispers say the Jester&#x27;s Court is staging a &#x27;Grand Prank&#x27; across the valley, and the Crooked Goose Inn is the first stage.
+
 </pre></div>
 
 <style>
