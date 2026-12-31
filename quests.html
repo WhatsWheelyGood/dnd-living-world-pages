@@ -68,7 +68,7 @@
 <body>
   <div class="card">
     <h1>D&D Living World — Day 2 (Dawn · The pearlescent mist begins to thin, revealing the jagged peaks of the stone teeth woods as the pressure drops, signaling the approach of a magical storm.)</h1>
-    <div class="meta">Party at: <b>The Convergence Apex</b> · Hours Since Rest: 4.95 · Auto-refreshes every 30s</div>
+    <div class="meta">Party at: <b>The Convergence Apex</b> · Hours Since Rest: 5.03 · Auto-refreshes every 30s</div>
     <nav><a href="index.html" class="">Map & Atlas</a> <a href="party.html" class="">Party</a> <a href="quests.html" class="active">Quests, Factions & NPCs</a> <a href="chronicle.html" class="">Chronicle</a> <a href="lore.html" class="">Lore & Audit</a></nav>
   </div>
   <div class='card'><h3>The Wizard Who Remakes Men <small>(active)</small></h3><p>At first it was just tavern gossip—a miller waking with goat-knees, a watchman whose shadow laughs when he cries. Now the victims are stumbling into the Crooked Goose Inn bearing the same faint silver sigil burned behind their ears.</p><ul><li>⬜ Examine the altered victims at the Crooked Goose Inn and learn what they have in common</li><li>⬜ Follow the trail of the wizard&#x27;s magical pranks into the surrounding valley</li><li>⬜ Locate the wizard&#x27;s sanctum and stop his transmutations</li></ul><h4>Journal</h4><ul><li>Day 1: At first it was just tavern gossip—a miller waking with goat-knees, a watchman whose shadow laughs when he cries. Now the victims are stumbling into the Crooked Goose Inn bearing the same faint silver sigil burned behind their ears.</li><li>Day 1: The party now has a clear direction: follow the Old Mill Road upstream to the river&#x27;s source.</li></ul></div><h2>Factions</h2><div class='grid'>
@@ -197,16 +197,31 @@
     if(n.includes('REST') || n.startsWith('HP:')) return 'rest';
     return '';
   }
+  let lastCampaignId = null;
+  let lastTick = -1;
   async function poll(){
     try{
       const r = await fetch('/api/feed', {cache:'no-store'});
       if(!r.ok) return;
       const d = await r.json();
+      if(lastCampaignId !== null && (d.campaign_id !== lastCampaignId || (lastTick > 0 && Number(d.tick || 0) < lastTick))){
+        const listEl = document.getElementById('live-feed-list');
+        const mvEl = document.getElementById('live-movers');
+        if(listEl) listEl.innerHTML = '';
+        if(mvEl) mvEl.innerHTML = '';
+        window.location.reload();
+        return;
+      }
+      lastCampaignId = d.campaign_id || null;
+      lastTick = Number(d.tick || 0);
       const dot = document.getElementById('live-dot');
       const clk = document.getElementById('live-clock');
       const inCbt = d.combat && d.combat.active;
       dot.className = inCbt ? 'live-dot combat' : 'live-dot';
-      clk.textContent = `Day ${d.day} · ${d.time_of_day} · Tick ${d.tick}` + (inCbt ? ` · ⚔️ R${d.combat.round}` : '');
+      const q = (d.combat && Array.isArray(d.combat.queue)) ? d.combat.queue : [];
+      const nextActor = q.length ? q[(Number(d.combat.idx || 0)) % q.length] : null;
+      const nextTxt = nextActor ? ` · Next: ${nextActor.name}` : '';
+      clk.textContent = `Day ${d.day} · ${d.time_of_day} · Tick ${d.tick}` + (inCbt ? ` · ⚔️ R${d.combat.round}` : '') + nextTxt;
 
       // Dramatic Movers progress bars
       const mv = document.getElementById('live-movers');
@@ -221,6 +236,8 @@
             <div class="mover-bar-bg"><div class="mover-bar-fg" style="width:${pct}%"></div></div>
           </div>`;
         }).join('');
+      } else if(mv) {
+        mv.innerHTML = '';
       }
 
       // Latest events ticker

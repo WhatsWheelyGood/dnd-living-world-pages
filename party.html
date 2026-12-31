@@ -68,14 +68,14 @@
 <body>
   <div class="card">
     <h1>D&D Living World — Day 2 (Dawn · The pearlescent mist begins to thin, revealing the jagged peaks of the stone teeth woods as the pressure drops, signaling the approach of a magical storm.)</h1>
-    <div class="meta">Party at: <b>The Convergence Apex</b> · Hours Since Rest: 4.95 · Auto-refreshes every 30s</div>
+    <div class="meta">Party at: <b>The Convergence Apex</b> · Hours Since Rest: 5.03 · Auto-refreshes every 30s</div>
     <nav><a href="index.html" class="">Map & Atlas</a> <a href="party.html" class="active">Party</a> <a href="quests.html" class="">Quests, Factions & NPCs</a> <a href="chronicle.html" class="">Chronicle</a> <a href="lore.html" class="">Lore & Audit</a></nav>
   </div>
   
         <div class="card">
           <div class="card-head">
             <h3>Kaelen Vane — Human Fighter 3 (Lv3)</h3>
-            <span class="badge haven">Fatigue: none (4.95h)</span>
+            <span class="badge haven">Fatigue: none (5.03h)</span>
           </div>
           <div class="meta">AC 15 · BAB +2 · 25 gp · Voice: <code>gemma4-31b-heretic</code></div>
           <p class="bar-label">HP: 13/30</p><div class="bar-bg"><div class="bar-fill" style="width:43%;background:#22c55e"></div></div>
@@ -89,7 +89,7 @@
         <div class="card">
           <div class="card-head">
             <h3>Elara Moss — Human Ranger 3 (Lv3)</h3>
-            <span class="badge haven">Fatigue: none (4.95h)</span>
+            <span class="badge haven">Fatigue: none (5.03h)</span>
           </div>
           <div class="meta">AC 15 · BAB +2 · 25 gp · Voice: <code>dolphin3-mistral-24b</code></div>
           <p class="bar-label">HP: 22/24</p><div class="bar-bg"><div class="bar-fill" style="width:91%;background:#22c55e"></div></div>
@@ -103,7 +103,7 @@
         <div class="card">
           <div class="card-head">
             <h3>Tamsin — Human Fighter 3 (Lv3)</h3>
-            <span class="badge haven">Fatigue: none (4.95h)</span>
+            <span class="badge haven">Fatigue: none (5.03h)</span>
           </div>
           <div class="meta">AC 14 · BAB +2 · 20 gp · Voice: <code>qwen3.8-27b-uncensored</code></div>
           <p class="bar-label">HP: 19/29</p><div class="bar-bg"><div class="bar-fill" style="width:65%;background:#22c55e"></div></div>
@@ -199,16 +199,31 @@
     if(n.includes('REST') || n.startsWith('HP:')) return 'rest';
     return '';
   }
+  let lastCampaignId = null;
+  let lastTick = -1;
   async function poll(){
     try{
       const r = await fetch('/api/feed', {cache:'no-store'});
       if(!r.ok) return;
       const d = await r.json();
+      if(lastCampaignId !== null && (d.campaign_id !== lastCampaignId || (lastTick > 0 && Number(d.tick || 0) < lastTick))){
+        const listEl = document.getElementById('live-feed-list');
+        const mvEl = document.getElementById('live-movers');
+        if(listEl) listEl.innerHTML = '';
+        if(mvEl) mvEl.innerHTML = '';
+        window.location.reload();
+        return;
+      }
+      lastCampaignId = d.campaign_id || null;
+      lastTick = Number(d.tick || 0);
       const dot = document.getElementById('live-dot');
       const clk = document.getElementById('live-clock');
       const inCbt = d.combat && d.combat.active;
       dot.className = inCbt ? 'live-dot combat' : 'live-dot';
-      clk.textContent = `Day ${d.day} · ${d.time_of_day} · Tick ${d.tick}` + (inCbt ? ` · ⚔️ R${d.combat.round}` : '');
+      const q = (d.combat && Array.isArray(d.combat.queue)) ? d.combat.queue : [];
+      const nextActor = q.length ? q[(Number(d.combat.idx || 0)) % q.length] : null;
+      const nextTxt = nextActor ? ` · Next: ${nextActor.name}` : '';
+      clk.textContent = `Day ${d.day} · ${d.time_of_day} · Tick ${d.tick}` + (inCbt ? ` · ⚔️ R${d.combat.round}` : '') + nextTxt;
 
       // Dramatic Movers progress bars
       const mv = document.getElementById('live-movers');
@@ -223,6 +238,8 @@
             <div class="mover-bar-bg"><div class="mover-bar-fg" style="width:${pct}%"></div></div>
           </div>`;
         }).join('');
+      } else if(mv) {
+        mv.innerHTML = '';
       }
 
       // Latest events ticker
